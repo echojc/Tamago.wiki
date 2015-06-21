@@ -248,6 +248,28 @@ Element | Description | Occurrences
 [speed](#speed) | Defines the target speed. | Exactly one.
 [term](#term) | Defines the number of frames over which to change to the target speed. This value is rounded down to the nearest integer. | Exactly one.
 
+## `fireRef`
+
+**Introduced:** 1.0
+
+References a labelled `fire` node. This behaves exactly as if the `fireRef` node were directly replaced with the referenced `fire` node.
+
+[Expressions](#expression) within the referenced `fire` that use variables `$1`, `$2`, etc. will have these values substituted by the results of evaluating the `param` child nodes.
+
+Variables in expressions of the nested `fire` that do not have a corresponding `param` node defined evaluate to `0`.
+
+**Attributes:**
+
+Name | Description | Required
+---|---|---|---
+label | The [fire](#fire) to reference. | Yes.
+
+**Child elements:**
+
+Element | Description | Occurrences
+---|---|---|---
+[param](#param) | Defines values for `$1`, `$2`, etc. for [expressions](#expression) within the referenced fire task. | Zero or more.
+
 ## `repeat`
 
 **Introduced:** 1.0
