@@ -41,7 +41,7 @@ version | The version of Tamago this document targets. See [[Versioning]] for mo
 
 **Child elements:**
 
-Element | Description | Occurences
+Element | Description | Occurrences
 ---|---|---|---
 [action](#action) | Defines tasks to run. `action` nodes must be labelled when used at the top level. Defining an `action` node allows reuse in the rest of the document using `actionRef`.<br/><br/>By convention, the entry point is the `action` node labelled `top`, but this is not required. | Zero or more.
 [fire](#fire) | Defines a `fire` task. `fire` nodes must be labelled when used at the top level. Defining a `fire` node allows reuse in the rest of the document using `fireRef`. | Zero or more.
@@ -87,11 +87,11 @@ With this, the direction of the bullet begins to change while the speed remains 
 
 Name | Description | Required | Default
 ---|---|---|---
-label | The name of this action. See [actionRef](#actionRef). | No | null
+label | The name of this action. See [actionRef](#actionRef). | Only for top level nodes.| null
 
 **Child elements**
 
-Element | Description | Occurences
+Element | Description | Occurrences
 ---|---|---|---
 [`accel`](#accel) | Defines horizontal and vertical movement of a bullet in addition to its speed and direction. | Zero or more.
 [`action`](#action) / [`actionRef`](#actionRef) | `action`/`actionRef` nodes can be nested. This allows you to factor out common tasks or compose them. | Zero or more.
@@ -102,3 +102,24 @@ Element | Description | Occurences
 [`vanish`](#vanish) | Causes this bullet to disappear. | Zero or more.
 [`wait`](#wait) | Prevents execution of tasks after this one for a given number of frames. | Zero or more.
 
+## `fire`
+
+**Introduced:** 1.0
+
+Fires a bullet in with a given direction and speed.
+
+For both direction and speed, if it is defined, the value given in the `fire` node overrides whatever value is defined by the `bullet` node. If undefined, the value of the `bullet` node is used.
+
+**Attributes:**
+
+Name | Description | Required | Default
+---|---|---|---
+label | The name of this action. See [fireRef](#fireRef). | Only for top level nodes. | null
+
+**Child elements:**
+
+Element | Description | Occurrences
+---|---|---|---
+[direction](#direction) | Defines the direction to fire the bullet in. If undefined, the value defined by the `bullet` node is used. | At most one.
+[speed](#speed) | Defines the speed to fire the bullet at. If undefined, the value defined by the `bullet` node is used. | At most one.
+[bullet](#bullet) / [bulletRef](#bulletRef) | Defines the bullet to fire. | Exactly one.
