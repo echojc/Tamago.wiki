@@ -69,7 +69,7 @@ All tasks are run in sequential order, but each task runs independently. Take a 
 
 Given this, both the direction and the speed of the bullet will start changing at the same time, with the direction change completing 10 frames after the speed change completes.
 
-The exception is when there are `wait` tasks, or `action`/`actionRef` tasks that have `wait` tasks nested. When execution reaches a `wait` task and the result is that waiting is necessary, no further tasks in the action are executed. Observe the previous definition with a `wait` task inserted:
+The exception is when there are `wait` tasks, `action`/`actionRef` tasks, or `repeat` tasks that have `wait` tasks nested within them. When execution reaches a `wait` task and the result is that waiting is necessary, no further tasks in the action are executed. Observe the previous definition with a `wait` task inserted:
 
     <action>
       <changeDirection>
@@ -182,6 +182,8 @@ Element | Description | Occurrences | Default
 
 Changes the horizontal and vertical velocities of a bullet over a given number of frames. These are applied in addition to the speed and direction of the bullet.
 
+Subsequent actions do not wait for this task to complete before executing. If you require that behaviour, you must add a `wait` node for the appropriate number of frames.
+
 **Child elements:**
 
 Element | Description | Occurrences | Default
@@ -211,3 +213,66 @@ label | The [action](#action) to reference. | Yes.
 Element | Description | Occurrences
 ---|---|---|---
 [param](#param) | Defines values for `$1`, `$2`, etc. for [expressions](#expression) within the referenced action. | Zero or more.
+
+## `changeDirection`
+
+**Introduced:** 1.0
+
+Changes the direction of a bullet over a given number of frames.
+
+Subsequent actions do not wait for this task to complete before executing. If you require that behaviour, you must add a `wait` node for the appropriate number of frames.
+
+**Child elements:**
+
+Element | Description | Occurrences
+---|---|---|---
+[direction](#direction) | Defines the target direction. | Exactly one.
+[term](#term) | Defines the number of frames over which to change to the target direction. | Exactly one.
+
+## `changeSpeed`
+
+**Introduced:** 1.0
+
+Changes the speed of a bullet over a given number of frames.
+
+Subsequent actions do not wait for this task to complete before executing. If you require that behaviour, you must add a `wait` node for the appropriate number of frames.
+
+**Child elements:**
+
+Element | Description | Occurrences
+---|---|---|---
+[speed](#speed) | Defines the target speed. | Exactly one.
+[term](#term) | Defines the number of frames over which to change to the target speed. | Exactly one.
+
+## `repeat`
+
+**Introduced:** 1.0
+
+Repeats an `action` a given number of times.
+
+Repeated actions will prevent execution of further tasks if a `wait` node in the nested `action` node triggers.
+
+**Child elements:**
+
+Element | Description | Occurrences
+---|---|---|---
+[times](#times) | Defines the number of times to repeat the given action. | Exactly one.
+[action](#action) / [actionRef](#actionref) | Defines the action to repeat. | Exactly one.
+
+## `vanish`
+
+**Introduced:** 1.0
+
+Causes the current bullet to disappear.
+
+## `wait`
+
+**Introduced:** 1.0
+
+Wait for a given number of frames. Tasks defined after this task do not execute until the given number of frames have passed.
+
+**Child elements:**
+
+Contents | Description
+---|---
+[Expression](#expression) | Defines the number of frames to wait.
