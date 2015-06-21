@@ -10,10 +10,10 @@
 
 **Tasks**
 * [`accel`](#accel)
-* [`action`](#action) / [`actionRef`](#actionRef)
-* [`changeDirection`](#changeDirection)
-* [`changeSpeed`](#changeSpeed)
-* [`fire`](#fire) / [`fireRef`](#fireRef)
+* [`action`](#action) / [`actionRef`](#actionref)
+* [`changeDirection`](#changedirection)
+* [`changeSpeed`](#changespeed)
+* [`fire`](#fire) / [`fireRef`](#fireref)
 * [`repeat`](#repeat)
 * [`vanish`](#vanish)
 * [`wait`](#wait)
@@ -24,8 +24,8 @@
 * [`term`](#term)
 * [`times`](#times)
 * [`param`](#param)
-* [`bullet`](#bullet) / [`bulletRef`](#bulletRef)
-* [Expression](#Expression)
+* [`bullet`](#bullet) / [`bulletRef`](#bulletref)
+* [Expression](#expression)
 
 ## `bulletml`
 
@@ -96,10 +96,10 @@ label | The name of this action. See [actionRef](#actionRef). | Only for top lev
 Element | Description | Occurrences
 ---|---|---|---
 [`accel`](#accel) | Changes the horizontal and vertical velocities of a bullet over a given number of frames. This is applied independently of its speed and direction. | Zero or more.
-[`action`](#action) / [`actionRef`](#actionRef) | `action`/`actionRef` nodes can be nested. This allows you to factor out common tasks or compose them. | Zero or more.
-[`changeDirection`](#changeDirection) | Changes the direction of a bullet over a given number of frames. | Zero or more.
-[`changeSpeed`](#changeSpeed) | Changes the speed of a bullet over a given number of frames. | Zero or more.
-[`fire`](#fire) / [`fireRef`](#fireRef) | Fires a bullet. | Zero or more.
+[`action`](#action) / [`actionRef`](#actionref) | `action`/`actionRef` nodes can be nested. This allows you to factor out common tasks or compose them. | Zero or more.
+[`changeDirection`](#changedirection) | Changes the direction of a bullet over a given number of frames. | Zero or more.
+[`changeSpeed`](#changespeed) | Changes the speed of a bullet over a given number of frames. | Zero or more.
+[`fire`](#fire) / [`fireRef`](#fireref) | Fires a bullet. | Zero or more.
 [`repeat`](#repeat) | Repeats a group of tasks a given number of times. | Zero or more.
 [`vanish`](#vanish) | Causes this bullet to disappear. | Zero or more.
 [`wait`](#wait) | Prevents execution of tasks after this one for a given number of frames. | Zero or more.
@@ -116,7 +116,7 @@ For both direction and speed, if it is defined, the value given in the `fire` no
 
 Name | Description | Required | Default
 ---|---|---|---
-label | The name of this fire task. See [fireRef](#fireRef). | Only for top level nodes. | null
+label | The name of this fire task. See [fireRef](#fireref). | Only for top level nodes. | null
 
 **Child elements:**
 
@@ -124,7 +124,7 @@ Element | Description | Occurrences
 ---|---|---|---
 [direction](#direction) | Defines the direction to fire the bullet in. If undefined, the value defined by the `bullet` node is used. | At most one.
 [speed](#speed) | Defines the speed to fire the bullet at. If undefined, the value defined by the `bullet` node is used. | At most one.
-[bullet](#bullet) / [bulletRef](#bulletRef) | Defines the bullet to fire. | Exactly one.
+[bullet](#bullet) / [bulletRef](#bulletref) | Defines the bullet to fire. | Exactly one.
 
 ## `bullet`
 
@@ -166,7 +166,7 @@ In this case, both actions are executed in parallel, firing the `spiral` bullets
 
 Name | Description | Required | Default
 ---|---|---|---
-label | The name of this bullet. See [bulletRef](#bulletRef). | Only for top level nodes. | null
+label | The name of this bullet. See [bulletRef](#bulletref). | Only for top level nodes. | null
 
 **Child elements:**
 
@@ -174,7 +174,7 @@ Element | Description | Occurrences | Default
 ---|---|---|---
 [direction](#direction) | Defines the direction to fire the bullet in. | At most one. | Aimed at the player location.
 [speed](#speed) | Defines the speed to fire the bullet at. | At most one. | 1
-[action](#action) / [actionRef](#actionRef) | Defines the actions of this bullet. | Zero or more. | The empty action.
+[action](#action) / [actionRef](#actionref) | Defines the actions of this bullet. | Zero or more. | The empty action.
 
 ## `accel`
 
