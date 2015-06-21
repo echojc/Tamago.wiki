@@ -114,7 +114,7 @@ For both direction and speed, if it is defined, the value given in the `fire` no
 
 Name | Description | Required | Default
 ---|---|---|---
-label | The name of this action. See [fireRef](#fireRef). | Only for top level nodes. | null
+label | The name of this fire task. See [fireRef](#fireRef). | Only for top level nodes. | null
 
 **Child elements:**
 
@@ -123,3 +123,53 @@ Element | Description | Occurrences
 [direction](#direction) | Defines the direction to fire the bullet in. If undefined, the value defined by the `bullet` node is used. | At most one.
 [speed](#speed) | Defines the speed to fire the bullet at. If undefined, the value defined by the `bullet` node is used. | At most one.
 [bullet](#bullet) / [bulletRef](#bulletRef) | Defines the bullet to fire. | Exactly one.
+
+## `bullet`
+
+**Introduced:** 1.0
+
+Defines a bullet. A bullet can define a default direction and speed, which will be used when fired unless overridden by the `fire` node.
+
+A bullet can define multiple actions. Each action is executed independently of all other actions. Consider this definition:
+
+    <action label="spiral">
+      <repeat>
+        <times>10</times>
+        <action>
+          <fire>
+            <direction type="sequence">18</direction>
+            <bullet/>
+          </fire>
+          <wait>10</wait>
+        </action>
+      </repeat>
+    </action>
+    <bullet>
+      <action>
+        <actionRef label="spiral"/>
+        <actionRef label="spiral"/>
+      </action>
+    </bullet>
+
+Given this definition, because there is a `wait` node in the nested `action`, the two `spiral` actions are fired one after the other, completing after 200 frames (`10 times * 10 frames * 2 actions`). If, however, the actions are defined in the bullet node directly like this:
+
+    <bullet>
+      <actionRef label="spiral"/>
+      <actionRef label="spiral"/>
+    </bullet>
+
+In this case, both actions are executed in parallel, firing the `spiral` bullets simultaneously, completing in 100 frames (`10 times * 10 frames`).
+
+**Attributes:**
+
+Name | Description | Required | Default
+---|---|---|---
+label | The name of this bullet. See [bulletRef](#bulletRef). | Only for top level nodes. | null
+
+**Child elements:**
+
+Element | Description | Occurrences | Default
+---|---|---|---
+[direction](#direction) | Defines the direction to fire the bullet in. | At most one. | Aimed at the player location.
+[speed](#speed) | Defines the speed to fire the bullet at. | At most one. | 1
+[action](#action) / [actionRef](#actionRef) | Defines the actions of this bullet. | Zero or more. | The empty action.
