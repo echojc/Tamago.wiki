@@ -20,7 +20,9 @@
 
 **Data**
 * [`direction`](#direction)
-* [`speed`](#speed)
+* [`speed`](#speed) / [`horizontal`](#speed) / [`vertical`](#speed)
+* [`term`](#term)
+* [`times`](#times)
 * [`param`](#param)
 * [`bullet`](#bullet) / [`bulletRef`](#bulletRef)
 * [Expression](#Expression)
@@ -93,7 +95,7 @@ label | The name of this action. See [actionRef](#actionRef). | Only for top lev
 
 Element | Description | Occurrences
 ---|---|---|---
-[`accel`](#accel) | Defines horizontal and vertical movement of a bullet in addition to its speed and direction. | Zero or more.
+[`accel`](#accel) | Changes the horizontal and vertical velocities of a bullet over a given number of frames. This is applied independently of its speed and direction. | Zero or more.
 [`action`](#action) / [`actionRef`](#actionRef) | `action`/`actionRef` nodes can be nested. This allows you to factor out common tasks or compose them. | Zero or more.
 [`changeDirection`](#changeDirection) | Changes the direction of a bullet over a given number of frames. | Zero or more.
 [`changeSpeed`](#changeSpeed) | Changes the speed of a bullet over a given number of frames. | Zero or more.
@@ -173,3 +175,39 @@ Element | Description | Occurrences | Default
 [direction](#direction) | Defines the direction to fire the bullet in. | At most one. | Aimed at the player location.
 [speed](#speed) | Defines the speed to fire the bullet at. | At most one. | 1
 [action](#action) / [actionRef](#actionRef) | Defines the actions of this bullet. | Zero or more. | The empty action.
+
+## `accel`
+
+**Introduced:** 1.0
+
+Changes the horizontal and vertical velocities of a bullet over a given number of frames. These are applied in addition to the speed and direction of the bullet.
+
+**Child elements:**
+
+Element | Description | Occurrences | Default
+---|---|---|---
+[horizontal](#speed) | Defines the target speed in the horizontal direction. | At most one. | No change is applied.
+[vertical](#speed) | Defines the target speed in the vertical direction. | At most one. | No change is applied.
+[term](#term) | Defines the number of frames over which to change to the target velocities. | Exactly one. | Required.
+
+## `actionRef`
+
+**Introduced:** 1.0
+
+References a labelled `action` node. This behaves exactly as if the `actionRef` node were directly replaced with the referenced `action` node.
+
+[Expressions](#expression) within the referenced `action` that use variables `$1`, `$2`, etc. will have these values substituted by the results of evaluating the `param` child nodes.
+
+Variables in expressions of the nested `action` that do not have a corresponding `param` node defined evaluate to `0`.
+
+**Attributes:**
+
+Name | Description | Required
+---|---|---|---
+label | The [action](#action) to reference. | Yes.
+
+**Child elements:**
+
+Element | Description | Occurrences
+---|---|---|---
+[param](#param) | Defines values for `$1`, `$2`, etc. for [expressions](#expression) within the referenced action. | Zero or more.
