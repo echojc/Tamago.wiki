@@ -50,6 +50,39 @@ Element | Description | Occurences
 ## `action`
 **Introduced** 1.0
 
+Defines a sequential list of tasks to run. `action`s are always associated with a bullet.
+
+All tasks are run in sequential order, but each task runs independently. Take a look at this definition:
+
+    <action>
+      <changeDirection>
+        <direction>10</direction>
+        <term>20</term>
+      </changeDirection>
+      <changeSpeed>
+        <speed>4</speed>
+        <term>10</term>
+      </changeSpeed>
+    </action>
+
+Given this, both the direction and the speed of the bullet will start changing at the same time, with the direction change completing 10 frames after the speed change completes.
+
+The exception is when there are `wait` tasks, or `action`/`actionRef` tasks that have `wait` tasks nested. When execution reaches a `wait` task and the result is that waiting is necessary, no further tasks in the action are executed. Observe the previous definition with a `wait` task inserted:
+
+    <action>
+      <changeDirection>
+        <direction>10</direction>
+        <term>20</term>
+      </changeDirection>
+      <wait>10</wait>
+      <changeSpeed>
+        <speed>4</speed>
+        <term>10</term>
+      </changeSpeed>
+    </action>
+
+With this, the direction of the bullet begins to change while the speed remains the same. After 10 frames, the direction continues to change and the speed starts to change. After another 10 frames, both the direction and speed changes complete, at the same time.
+
 **Attributes**
 
 Name | Description | Required | Default
@@ -57,3 +90,15 @@ Name | Description | Required | Default
 label | The name of this action. See [actionRef](#actionRef). | No | null
 
 **Child elements**
+
+Element | Description | Occurences
+---|---|---|---
+[`accel`](#accel) | Defines horizontal and vertical movement of a bullet in addition to its speed and direction. | Zero or more.
+[`action`](#action) / [`actionRef`](#actionRef) | `action`/`actionRef` nodes can be nested. This allows you to factor out common tasks or compose them. | Zero or more.
+[`changeDirection`](#changeDirection) | Changes the direction of a bullet over a given number of frames. | Zero or more.
+[`changeSpeed`](#changeSpeed) | Changes the speed of a bullet over a given number of frames. | Zero or more.
+[`fire`](#fire) / [`fireRef`](#fireRef) | Fires a bullet. | Zero or more.
+[`repeat`](#repeat) | Repeats a group of tasks a given number of times. | Zero or more.
+[`vanish`](#vanish) | Causes this bullet to disappear. | Zero or more.
+[`wait`](#wait) | Prevents execution of tasks after this one for a given number of frames. | Zero or more.
+
