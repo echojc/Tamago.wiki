@@ -1,5 +1,3 @@
-# Contents
-
 **Root**
 * [`bulletml`](#bulletml)
 
@@ -184,13 +182,15 @@ Changes the horizontal and vertical velocities of a bullet over a given number o
 
 Subsequent actions do not wait for this task to complete before executing. If you require that behaviour, you must add a `wait` node for the appropriate number of frames.
 
+`term` is always rounded down to the nearest integer. If `term` is zero or negative, the bullet's horizontal and vertical velocities are immediately set to the target values.
+
 **Child elements:**
 
 Element | Description | Occurrences | Default
 ---|---|---|---
 [horizontal](#speed) | Defines the target speed in the horizontal direction. | At most one. | No change is applied.
 [vertical](#speed) | Defines the target speed in the vertical direction. | At most one. | No change is applied.
-[term](#term) | Defines the number of frames over which to change to the target velocities. | Exactly one. | Required.
+[term](#term) | Defines the number of frames over which to change to the target velocities. This value is rounded down to the nearest integer. | Exactly one. | Required.
 
 ## `actionRef`
 
@@ -222,12 +222,14 @@ Changes the direction of a bullet over a given number of frames.
 
 Subsequent actions do not wait for this task to complete before executing. If you require that behaviour, you must add a `wait` node for the appropriate number of frames.
 
+`term` is always rounded down to the nearest integer. If `term` is zero or negative, the bullet's direction is immediately set to the target value.
+
 **Child elements:**
 
 Element | Description | Occurrences
 ---|---|---|---
 [direction](#direction) | Defines the target direction. | Exactly one.
-[term](#term) | Defines the number of frames over which to change to the target direction. | Exactly one.
+[term](#term) | Defines the number of frames over which to change to the target direction. This value is rounded down to the nearest integer. | Exactly one.
 
 ## `changeSpeed`
 
@@ -237,12 +239,14 @@ Changes the speed of a bullet over a given number of frames.
 
 Subsequent actions do not wait for this task to complete before executing. If you require that behaviour, you must add a `wait` node for the appropriate number of frames.
 
+`term` is always rounded down to the nearest integer. If `term` is zero or negative, the bullet's speed is immediately set to the target value.
+
 **Child elements:**
 
 Element | Description | Occurrences
 ---|---|---|---
 [speed](#speed) | Defines the target speed. | Exactly one.
-[term](#term) | Defines the number of frames over which to change to the target speed. | Exactly one.
+[term](#term) | Defines the number of frames over which to change to the target speed. This value is rounded down to the nearest integer. | Exactly one.
 
 ## `repeat`
 
@@ -252,11 +256,13 @@ Repeats an `action` a given number of times.
 
 Repeated actions will prevent execution of further tasks if a `wait` node in the nested `action` node triggers.
 
+`times` is always rounded down to the nearest integer. If `times` is zero or negative, the entire `repeat` node becomes a no-op.
+
 **Child elements:**
 
 Element | Description | Occurrences
 ---|---|---|---
-[times](#times) | Defines the number of times to repeat the given action. | Exactly one.
+[times](#times) | Defines the number of times to repeat the given action. This value is rounded down to the nearest integer. | Exactly one.
 [action](#action) / [actionRef](#actionref) | Defines the action to repeat. | Exactly one.
 
 ## `vanish`
@@ -271,8 +277,10 @@ Causes the current bullet to disappear.
 
 Wait for a given number of frames. Tasks defined after this task do not execute until the given number of frames have passed.
 
+The number of frames to wait is always rounded down to the nearest integer. If it is zero or negative, the `wait` node is treated as a no-op.
+
 **Child elements:**
 
 Contents | Description
 ---|---
-[Expression](#expression) | Defines the number of frames to wait.
+[Expression](#expression) | Defines the number of frames to wait. This value is rounded down to the nearest integer.
