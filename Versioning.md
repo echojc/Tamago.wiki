@@ -12,4 +12,4 @@ The minor version increments whenever new behaviour is introduced that preserves
 
 When just the major version is specified, the latest minor version supported by the library will be used. For example, a library that supports version `2.1` running a document marked as version `2` will use the version `2.1` spec. However, if the document was instead marked explicitly as version `2.0`, then the library will fall back to version `2.0` behaviour.
 
-It is an error to use a document specifying a newer version than of that supported by the library at hand.
+It is an error to use a document specifying a newer version than of that supported by the library on hand.
