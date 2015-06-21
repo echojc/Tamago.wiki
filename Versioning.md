@@ -10,6 +10,6 @@ The major version increments every time a change is introduced that would cause 
 
 The minor version increments whenever new behaviour is introduced that preserves backwards compatibility. For example, a pattern that behaves in a certain way on version `2.0` is guaranteed to behave the exact same way on version `2.1`.
 
-When just the major version is specified, the latest minor version supported by the library will be used. For example, a library that supports version `2.1` running a document marked as version `2` will use the version `2.1` spec. However, if the document was marked as version `2.0`, then the library will fall back to version `2.0` behaviour.
+When just the major version is specified, the latest minor version supported by the library will be used. For example, a library that supports version `2.1` running a document marked as version `2` will use the version `2.1` spec. However, if the document was instead marked explicitly as version `2.0`, then the library will fall back to version `2.0` behaviour.
 
 It is an error to use a document with a newer version than of that supported by the library at hand.
