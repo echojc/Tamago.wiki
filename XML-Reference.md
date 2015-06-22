@@ -306,3 +306,21 @@ The number of frames to wait is always rounded down to the nearest integer. If i
 Contents | Description
 ---|---
 [Expression](#expression) | Defines the number of frames to wait. This value is rounded down to the nearest integer.
+
+## `direction`
+
+**Introduced:** 1.0
+
+Represents an angle, measured in degrees clockwise. The origin (i.e., the direction represented by the value 0) depends on the `type` parameter.
+
+**Attributes:**
+
+Name | Description | Required | Default
+---|---|---|---
+type | Defines the origin. There are four valid values:<br/><br/>`aim`: the origin is the direction towards the player.<br/>`absolute`: the origin is directly upwards.<br/>`relative`: the origin is the direction of the current bullet.<br/>`sequence`: the origin is the direction of the most recently executed [fire](#fire) or [fireRef](#fireref). | No | `aim`
+
+**Child elements:**
+
+Contents | Description
+---|---
+[Expression](#expression) | Defines the number of degrees offset clockwise from the origin. A negative value represents an anti-clockwise offset. This value is not rounded.
