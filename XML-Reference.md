@@ -23,7 +23,7 @@
 * [`term`](#term)
 * [`times`](#times)
 * [`param`](#param)
-* [Expression]
+* [[Expression]]
 
 ## `bulletml`
 
@@ -305,7 +305,7 @@ The number of frames to wait is always rounded down to the nearest integer. If i
 
 Contents | Description
 ---|---
-[Expression] | Defines the number of frames to wait. This value is rounded down to the nearest integer.
+[[Expression]] | Defines the number of frames to wait. This value is rounded down to the nearest integer.
 
 ## `bulletRef`
 
@@ -345,7 +345,7 @@ type | Defines the origin. There are four valid values:<br/><br/>`aim`: the orig
 
 Contents | Description
 ---|---
-[Expression] | Defines the number of degrees offset clockwise from the origin. A negative value represents an anti-clockwise offset. This value is not rounded.
+[[Expression]] | Defines the number of degrees offset clockwise from the origin. A negative value represents an anti-clockwise offset. This value is not rounded.
 
 ## <a name="speed"></a>`speed` / `horizontal` / `vertical`
 
@@ -363,7 +363,7 @@ type | Defines what the given value is measured relative to. There are three val
 
 Contents | Description
 ---|---
-[Expression] | Defines the speed in pixels per frame. A negative value represents a bullet moving backwards. This value is not rounded.
+[[Expression]] | Defines the speed in pixels per frame. A negative value represents a bullet moving backwards. This value is not rounded.
 
 ## `term`
 
@@ -375,7 +375,7 @@ Represents a number of frames over which to interpolate some sort of change of s
 
 Contents | Description
 ---|---
-[Expression] | Defines the number of frames. This value is rounded down to the nearest integer.
+[[Expression]] | Defines the number of frames. This value is rounded down to the nearest integer.
 
 ## `term`
 
@@ -387,7 +387,7 @@ Represents the number of times to [repeat](#repeat) an action.
 
 Contents | Description
 ---|---
-[Expression] | Defines the number of times. This value is rounded down to the nearest integer.
+[[Expression]] | Defines the number of times. This value is rounded down to the nearest integer.
 
 ## `param`
 
@@ -422,4 +422,4 @@ With this definition, when the "top" action is executed, all 10 bullets are fire
 
 Contents | Description
 ---|---
-[Expression] | Defines an arbitrary value to be passed into a referenced node. Values are not rounded.
+[[Expression]] | Defines an arbitrary value to be passed into a referenced node. Values are not rounded.
