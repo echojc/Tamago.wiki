@@ -17,12 +17,12 @@
 * [`wait`](#wait)
 
 **Data**
+* [`bullet`](#bullet) / [`bulletRef`](#bulletref)
 * [`direction`](#direction)
 * [`speed`](#speed) / [`horizontal`](#speed) / [`vertical`](#speed)
 * [`term`](#term)
 * [`times`](#times)
 * [`param`](#param)
-* [`bullet`](#bullet) / [`bulletRef`](#bulletref)
 * [Expression](#expression)
 
 ## `bulletml`
@@ -307,6 +307,28 @@ Contents | Description
 ---|---
 [Expression](#expression) | Defines the number of frames to wait. This value is rounded down to the nearest integer.
 
+## `bulletRef`
+
+**Introduced:** 1.0
+
+References a labelled `bullet` node. This behaves exactly as if the `bulletRef` node were directly replaced with the referenced `bullet` node.
+
+[Expressions](#expression) within the referenced `bullet` that use variables `$1`, `$2`, etc. will have these values substituted by the results of evaluating the `param` child nodes.
+
+Variables in expressions of the nested `bullet` that do not have a corresponding `param` node defined evaluate to `0`.
+
+**Attributes:**
+
+Name | Description | Required
+---|---|---|---
+label | The [bullet](#bullet) to reference. | Yes.
+
+**Child elements:**
+
+Element | Description | Occurrences
+---|---|---|---
+[param](#param) | Defines values for `$1`, `$2`, etc. for [expressions](#expression) within the referenced action. | Zero or more.
+
 ## `direction`
 
 **Introduced:** 1.0
@@ -329,7 +351,7 @@ Contents | Description
 
 **Introduced:** 1.0
 
-Represents an speed, measured in pixels per frame.
+Represents a speed, measured in pixels per frame.
 
 **Attributes:**
 
@@ -342,3 +364,62 @@ type | Defines what the given value is measured relative to. There are three val
 Contents | Description
 ---|---
 [Expression](#expression) | Defines the speed in pixels per frame. A negative value represents a bullet moving backwards. This value is not rounded.
+
+## `term`
+
+**Introduced:** 1.0
+
+Represents a number of frames over which to interpolate some sort of change of state.
+
+**Child elements:**
+
+Contents | Description
+---|---
+[Expression](#expression) | Defines the number of frames. This value is rounded down to the nearest integer.
+
+## `term`
+
+**Introduced:** 1.0
+
+Represents the number of times to [repeat](#repeat) an action.
+
+**Child elements:**
+
+Contents | Description
+---|---
+[Expression](#expression) | Defines the number of times. This value is rounded down to the nearest integer.
+
+## `param`
+
+**Introduced:** 1.0
+
+Represents values to pass down into [actionRef](#actionref), [fireRef](#fireref), or [bulletRef](#bulletRef) nodes.
+
+Within expressions in the referenced nodes, parameters can be referenced using `$1`, `$2`, and so on. Parameters are numbered in the order they are defined in the document, starting from 1. Variables that do not have a corresponding `param` node defined evaluate to `0`.
+
+Parameters are evaluated once per frame, at the point in time when they are passed into the referenced nodes. For example, take this definition:
+
+    <action label="top">
+      <actionRef label="foo">
+        <param>$rand</param>
+      </actionRef>
+    </action>
+    <action label="foo">
+      <repeat>
+        <times>10</times>
+        <action>
+          <fire>
+            <direction type="absolute">$1 * 360</direction>
+            <bullet/>
+          </fire>
+        </action>
+      </repeat>
+    </action>
+
+With this definition, when the "top" action is executed, all 10 bullets are fired in the exact same direction.
+
+**Child elements:**
+
+Contents | Description
+---|---
+[Expression](#expression) | Defines an arbitrary value to be passed into a referenced node. Values are not rounded.
