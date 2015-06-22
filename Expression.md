@@ -31,7 +31,7 @@ In addition, one unary operator is defined:
 
 Symbol | Operation | Example | Value
 ---|---|---|---
-`-` | Negation | `-1` | `-1`
+`-` | Negation | `-(2 + 4)` | `-6`
 
 There cannot be whitespace between the negation operator and the value it is negating.
 
