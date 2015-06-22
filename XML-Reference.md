@@ -23,7 +23,7 @@
 * [`term`](#term)
 * [`times`](#times)
 * [`param`](#param)
-* [Expression](#expression)
+* [Expression]
 
 ## `bulletml`
 
@@ -198,7 +198,7 @@ Element | Description | Occurrences | Default
 
 References a labelled `action` node. This behaves exactly as if the `actionRef` node were directly replaced with the referenced `action` node.
 
-[Expressions](#expression) within the referenced `action` that use variables `$1`, `$2`, etc. will have these values substituted by the results of evaluating the `param` child nodes.
+[[Expressions|Expression]] within the referenced `action` that use variables `$1`, `$2`, etc. will have these values substituted by the results of evaluating the `param` child nodes.
 
 Variables in expressions of the nested `action` that do not have a corresponding `param` node defined evaluate to `0`.
 
@@ -212,7 +212,7 @@ label | The [action](#action) to reference. | Yes.
 
 Element | Description | Occurrences
 ---|---|---|---
-[param](#param) | Defines values for `$1`, `$2`, etc. for [expressions](#expression) within the referenced action. | Zero or more.
+[param](#param) | Defines values for `$1`, `$2`, etc. for [[expressions|Expression]] within the referenced action. | Zero or more.
 
 ## `changeDirection`
 
@@ -254,7 +254,7 @@ Element | Description | Occurrences
 
 References a labelled `fire` node. This behaves exactly as if the `fireRef` node were directly replaced with the referenced `fire` node.
 
-[Expressions](#expression) within the referenced `fire` that use variables `$1`, `$2`, etc. will have these values substituted by the results of evaluating the `param` child nodes.
+[[Expressions|Expression]] within the referenced `fire` that use variables `$1`, `$2`, etc. will have these values substituted by the results of evaluating the `param` child nodes.
 
 Variables in expressions of the nested `fire` that do not have a corresponding `param` node defined evaluate to `0`.
 
@@ -268,7 +268,7 @@ label | The [fire](#fire) to reference. | Yes.
 
 Element | Description | Occurrences
 ---|---|---|---
-[param](#param) | Defines values for `$1`, `$2`, etc. for [expressions](#expression) within the referenced fire task. | Zero or more.
+[param](#param) | Defines values for `$1`, `$2`, etc. for [[expressions|Expression]] within the referenced fire task. | Zero or more.
 
 ## `repeat`
 
@@ -305,7 +305,7 @@ The number of frames to wait is always rounded down to the nearest integer. If i
 
 Contents | Description
 ---|---
-[Expression](#expression) | Defines the number of frames to wait. This value is rounded down to the nearest integer.
+[Expression] | Defines the number of frames to wait. This value is rounded down to the nearest integer.
 
 ## `bulletRef`
 
@@ -313,7 +313,7 @@ Contents | Description
 
 References a labelled `bullet` node. This behaves exactly as if the `bulletRef` node were directly replaced with the referenced `bullet` node.
 
-[Expressions](#expression) within the referenced `bullet` that use variables `$1`, `$2`, etc. will have these values substituted by the results of evaluating the `param` child nodes.
+[[Expressions|Expression]] within the referenced `bullet` that use variables `$1`, `$2`, etc. will have these values substituted by the results of evaluating the `param` child nodes.
 
 Variables in expressions of the nested `bullet` that do not have a corresponding `param` node defined evaluate to `0`.
 
@@ -327,7 +327,7 @@ label | The [bullet](#bullet) to reference. | Yes.
 
 Element | Description | Occurrences
 ---|---|---|---
-[param](#param) | Defines values for `$1`, `$2`, etc. for [expressions](#expression) within the referenced action. | Zero or more.
+[param](#param) | Defines values for `$1`, `$2`, etc. for [[expressions|Expression]] within the referenced action. | Zero or more.
 
 ## `direction`
 
@@ -345,7 +345,7 @@ type | Defines the origin. There are four valid values:<br/><br/>`aim`: the orig
 
 Contents | Description
 ---|---
-[Expression](#expression) | Defines the number of degrees offset clockwise from the origin. A negative value represents an anti-clockwise offset. This value is not rounded.
+[Expression] | Defines the number of degrees offset clockwise from the origin. A negative value represents an anti-clockwise offset. This value is not rounded.
 
 ## <a name="speed"></a>`speed` / `horizontal` / `vertical`
 
@@ -363,7 +363,7 @@ type | Defines what the given value is measured relative to. There are three val
 
 Contents | Description
 ---|---
-[Expression](#expression) | Defines the speed in pixels per frame. A negative value represents a bullet moving backwards. This value is not rounded.
+[Expression] | Defines the speed in pixels per frame. A negative value represents a bullet moving backwards. This value is not rounded.
 
 ## `term`
 
@@ -375,7 +375,7 @@ Represents a number of frames over which to interpolate some sort of change of s
 
 Contents | Description
 ---|---
-[Expression](#expression) | Defines the number of frames. This value is rounded down to the nearest integer.
+[Expression] | Defines the number of frames. This value is rounded down to the nearest integer.
 
 ## `term`
 
@@ -387,7 +387,7 @@ Represents the number of times to [repeat](#repeat) an action.
 
 Contents | Description
 ---|---
-[Expression](#expression) | Defines the number of times. This value is rounded down to the nearest integer.
+[Expression] | Defines the number of times. This value is rounded down to the nearest integer.
 
 ## `param`
 
@@ -422,4 +422,4 @@ With this definition, when the "top" action is executed, all 10 bullets are fire
 
 Contents | Description
 ---|---
-[Expression](#expression) | Defines an arbitrary value to be passed into a referenced node. Values are not rounded.
+[Expression] | Defines an arbitrary value to be passed into a referenced node. Values are not rounded.
