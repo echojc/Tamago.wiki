@@ -311,7 +311,7 @@ Contents | Description
 
 **Introduced:** 1.0
 
-Represents an angle, measured in degrees clockwise. The origin (i.e., the direction represented by the value 0) depends on the `type` parameter.
+Represents an angle, measured in degrees clockwise. The origin (i.e., the direction represented by the value 0) depends on the value of the `type` attribute.
 
 **Attributes:**
 
@@ -324,3 +324,21 @@ type | Defines the origin. There are four valid values:<br/><br/>`aim`: the orig
 Contents | Description
 ---|---
 [Expression](#expression) | Defines the number of degrees offset clockwise from the origin. A negative value represents an anti-clockwise offset. This value is not rounded.
+
+## <a name="speed"></a>`speed` / `horizontal` / `vertical`
+
+**Introduced:** 1.0
+
+Represents an speed, measured in pixels per frame.
+
+**Attributes:**
+
+Name | Description | Required | Default
+---|---|---|---
+type | Defines what the given value is measured relative to. There are three valid values:<br/><br/>`absolute`: uses the given value directly without adjustment.<br/>`relative`: the given value is relative to the speed of the current bullet.<br/>`sequence`: for [changeSpeed](#changespeed) nodes, this value is added successively, such that the final speed is given by the formula `bullet.Speed + (term * value)`. Otherwise, it is relative to the speed of the most recently executed [fire](#fire) or [fireRef](#fireref). | No | `absolute`
+
+**Child elements:**
+
+Contents | Description
+---|---
+[Expression](#expression) | Defines the speed in pixels per frame. A negative value represents a bullet moving backwards. This value is not rounded.
