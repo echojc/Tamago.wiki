@@ -293,6 +293,13 @@ Element | Description | Occurrences
 
 Causes the current bullet to disappear.
 
+As of version 2.0, tasks after a vanish node are not executed. For example, the following definition will not fire any bullets:
+
+    <action>
+      <vanish/>
+      <fire><bullet/></fire>
+    </action>
+
 ## `wait`
 
 **Introduced:** 1.0
