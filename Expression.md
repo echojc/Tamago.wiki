@@ -49,7 +49,7 @@ Context-specific variables are variables that only evaluate to their respective 
 Variable | Context | Description
 ---|---|---|---
 `$i` | Within `repeat` | The current iteration of the innermost `repeat` node, starting from 0.
-`$times` | Within `repeat` | The total number of times to repeat the innermost `repeat` node. This is equivalent to the result of the expression in the `times` node.
+`$times` | Within `repeat` | The total number of times to repeat the innermost `repeat` node as an integer. This is equivalent to the result of the expression in the `times` node rounded down.
 
 In addition, parameters can be referenced using the syntax `$[number]` (see [[XML Reference]]).
 
