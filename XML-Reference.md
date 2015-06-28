@@ -284,7 +284,9 @@ Repeated actions will prevent execution of further tasks if a `wait` node in the
 
 Element | Description | Occurrences
 ---|---|---|---
-[times](#times) | Defines the number of times to repeat the given action. This value is rounded down to the nearest integer. | Exactly one.
+[times](#times) | Defines the number of times to repeat the given action. This value is rounded down to the nearest integer.
+
+This expression supports additional variables `$i`, the loop counter, and `$times`, the number of times to repeat. See [[Expression]] for more information. | Exactly one.
 [action](#action) / [actionRef](#actionref) | Defines the action to repeat. | Exactly one.
 
 ## `vanish`
