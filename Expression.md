@@ -44,9 +44,15 @@ Variable | Description
 `$rand` | A random real number between 0 (inclusive) and 1 (exclusive).
 `$rank` | A value representing the current difficulty level between 0 (inclusive) and 1 (exclusive).
 
+Two context-specific variables are defined:
+Variable | Context | Description
+---|---|---|---
+`$i` | Within `repeat` | The current iteration of the innermost `repeat` node, starting from 0.
+`$times` | Within `repeat` | The total number of times to repeat the innermost `repeat` node. This is equivalent to the result of the expression in the `times` node.
+
 In addition, parameters can be referenced using the syntax `$[number]` (see [[XML Reference]]).
 
-## (Semi-)formal Definition
+## Informal BNF Definition
 
       <expr> = <term> (<op> <term>)*
       <term> = "(" <expr> ")" | "-" <term> | <number> | <var>
