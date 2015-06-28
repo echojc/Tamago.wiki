@@ -45,6 +45,7 @@ Variable | Description
 `$rank` | A value representing the current difficulty level between 0 (inclusive) and 1 (exclusive).
 
 Two context-specific variables are defined:
+
 Variable | Context | Description
 ---|---|---|---
 `$i` | Within `repeat` | The current iteration of the innermost `repeat` node, starting from 0.
