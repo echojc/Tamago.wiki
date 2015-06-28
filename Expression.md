@@ -23,7 +23,7 @@ Symbol | Operation | Example | Value
 
 For both the division and modulo operations, if the divisor is `0`, the result is defined to be `0` instead of infinity or an otherwise unhelpful result.
 
-Parentheses (`(` and `)`) can be used to override operator precedence. `*`, `/` and `%` operators are evaluated before `+` and `-`. Operators at the same level of precedence are evaluated left to right. As with general programming best practices, it is often good to be explicit by using parentheses even when not strictly necessary.
+Parentheses (`(` and `)`) can be used to override operator precedence. `*`, `/` and `%` operators are evaluated before `+` and `-`. Operators at the same level of precedence are evaluated left to right. As with general programming best practices, it is often good practice to be explicit by using parentheses even when not strictly necessary.
 
 Modulo with negative operands follows standard C# behaviour.
 
@@ -37,14 +37,14 @@ There cannot be whitespace between the negation operator and the value it is neg
 
 ## Variables
 
-Two named variables are defined:
+Two system variables are defined:
 
 Variable | Description
 ---|---|---|---
 `$rand` | A random real number between 0 (inclusive) and 1 (exclusive).
 `$rank` | A value representing the current difficulty level between 0 (inclusive) and 1 (exclusive).
 
-Two context-specific variables are defined:
+Context-specific variables are variables that only evaluate to their respective values when used with some context. Outside of the specified contexts, they evaluate to 0. Two context-specific variables are defined:
 
 Variable | Context | Description
 ---|---|---|---
